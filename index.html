@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تولیدی کت و شلوار مردانه مرتضی نصرت یار؛ دوخت حرفه‌ای و سفارش اختصاصی.">
+  <title>تولیدی کت و شلوار مرتضی نصرت یار</title>
+
+  <!-- فونت وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #090b0a;
+      --panel: #151917;
+      --gold: #d7ad62;
+      --gold-light: #f2d394;
+      --cream: #f7f1e7;
+      --muted: #b8b4aa;
+      --green: #159b58;
+      --blue: #168bd0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      line-height: 1.9;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(1160px, 92%); margin: auto; }
+    .gold { color: var(--gold-light); }
+    .section { padding: 78px 0; }
+    .section-title { text-align: center; margin-bottom: 38px; }
+    .section-title small { color: var(--gold); font-weight: 700; }
+    .section-title h2 { color: var(--gold-light); font-size: clamp(1.7rem, 4vw, 2.4rem); margin-top: 5px; }
+    .section-title p { color: var(--muted); margin-top: 7px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 10, 9, .94);
+      border-bottom: 1px solid rgba(215,173,98,.35);
+      backdrop-filter: blur(12px);
+    }
+    .navbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { color: var(--gold-light); font-weight: 900; font-size: 1.25rem; line-height: 1.5; }
+    .logo span { display: block; font-size: .72rem; color: var(--cream); font-weight: 400; }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: #eee; font-size: .92rem; }
+    .nav-links a:hover { color: var(--gold); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--gold); border-radius: 999px;
+      padding: 11px 22px; background: linear-gradient(135deg, var(--gold-light), #b98232);
+      color: #17120a; font-weight: 800; cursor: pointer; transition: .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-outline { background: transparent; color: var(--gold-light); }
+    .menu-button { display: none; background: none; border: 0; color: var(--gold); font-size: 1.8rem; cursor: pointer; }
+
+    .hero {
+      min-height: 590px; display: grid; grid-template-columns: 1.05fr .95fr;
+      align-items: center; gap: 34px; padding-top: 55px; padding-bottom: 55px;
+    }
+    .hero-copy .eyebrow { color: var(--gold); font-weight: 700; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1.35; color: var(--gold-light); margin: 10px 0 16px; }
+    .hero h1 span { color: white; }
+    .hero-copy p { color: #d1cec6; max-width: 580px; margin-bottom: 25px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-art {
+      min-height: 470px; border: 1px solid rgba(215,173,98,.7); border-radius: 18px;
+      overflow: hidden; position: relative; display: flex; align-items: end;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.82), rgba(0,0,0,.04) 65%),
+        url("https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=85") center 25%/cover,
+        #252a26;
+      box-shadow: 0 20px 60px #0008;
+    }
+    .hero-art::before {
+      content: "M"; position: absolute; top: 10px; left: 25px;
+      color: rgba(242,211,148,.22); font: 900 14rem Georgia, serif;
+    }
+    .hero-caption { position: relative; padding: 25px; width: 100%; background: linear-gradient(transparent,
+        #050605); }
+    .hero-caption strong { color: var(--gold-light); font-size: 1.35rem; }
+
+    .qualities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .quality, .service, .contact-card {
+      background: linear-gradient(145deg, #1a201d, #101311);
+      border: 1px solid rgba(215,173,98,.23); border-radius: 15px; padding: 24px;
+    }
+    .quality .symbol, .service .symbol { font-size: 2rem; color: var(--gold); }
+    .quality h3, .service h3 { color: var(--gold-light); margin: 8px 0 5px; }
+    .quality p, .service p { color: var(--muted); font-size: .92rem; }
+
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .gallery figure { overflow: hidden; border: 1px solid var(--gold); border-radius: 12px; background: var(--panel); }
+    .gallery img { width: 100%; height: 285px; object-fit: cover; display: block; transition: .35s; }
+    .gallery figure:hover img { transform: scale(1.05); }
+    .gallery figcaption { padding: 12px; color: var(--gold-light); text-align: center; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; }
+    .about-photo {
+      min-height: 350px; border-radius: 15px; border: 1px solid var(--gold);
+      background: url("https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1000&q=85") center/cover;
+    }
+    .about-text h2 { color: var(--gold-light); font-size: 2rem; margin-bottom: 12px; }
+    .about-text p { color: var(--muted); margin: 9px 0; }
+
+    .services-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .services { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .reserve-box {
+      border: 1px solid var(--gold); border-radius: 16px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; background: radial-gradient(circle at top, #302719, #101311 70%);
+    }
+    .reserve-box h3 { color: var(--gold-light); font-size: 1.6rem; margin-bottom: 15px; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .contact-card h3 { color: var(--gold-light); margin-bottom: 14px; }
+    .contact-card p { color: var(--muted); margin: 8px 0; overflow-wrap: anywhere; }
+    .contact-card .btn { width: 100%; margin-top: 10px; }
+    .whatsapp { background: var(--green); color: white; border-color: var(--green); }
+    .telegram { background: var(--blue); color: white; border-color: var(--blue); }
+
+    .contact-form { margin-top: 22px; background: #111613; border: 1px solid rgba(215,173,98,.3); border-radius: 15px; padding: 25px; }
+    .contact-form h3 { color: var(--gold-light); margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    input, textarea, select {
+      width: 100%; background: #090c0a; color: white; border: 1px solid #44483f;
+      border-radius: 8px; padding: 12px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    textarea { min-height: 105px; resize: vertical; grid-column: 1 / -1; }
+    .contact-form button { margin-top: 13px; }
+    footer { border-top: 1px solid rgba(215,173,98,.4); padding: 25px 0; text-align: center; color: var(--muted); }
+    footer strong { color: var(--gold-light); }
+    .notice { font-size: .82rem; color: #aaa; margin-top: 10px; }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none; position: absolute; top: 76px; right: 0; left: 0;
+        background: #0c100d; padding: 18px 5%; flex-direction: column; align-items: stretch;
+        border-bottom: 1px solid var(--gold);
+      }
+      .nav-links.open { display: flex; }
+      .menu-button { display: block; }
+      .navbar > .btn { display: none; }
+      .hero, .about-grid, .services-layout { grid-template-columns: 1fr; }
+      .hero-art { min-height: 390px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+        .section { padding: 58px 0; }
+      .qualities, .contact-grid, .services, .form-grid { grid-template-columns: 1fr; }
+      .gallery img { height: 235px; }
+      .hero-art { min-height: 330px; }
+      textarea { grid-column: auto; }
+      .hero h1 { font-size: 2.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="#home">مرتضی نصرت یار<span>تولیدی کت و شلوار مردانه</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">صفحه اصلی</a>
+        <a href="#about">درباره ما</a>
+        <a href="#gallery">مدل‌ها</a>
+        <a href="#services">خدمات ما</a>
+        <a href="#contact">ارتباط با ما</a>
+      </nav>
+      <a class="btn" href="tel:+989193574982">رزرو وقت ☎</a>
+      <button class="menu-button" id="menuButton" aria-label="باز کردن منو">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">تولیدی تخصصی کت و شلوار مردانه</div>
+        <h1>مرتضی <span>نصرت یار</span></h1>
+        <p>وقار و خوش‌پوشی با دوخت دقیق، پارچه‌های منتخب و توجه به جزئیات. برای سفارش و دریافت مشاوره با ما در ارتباط باشید.</p>
+        <p class="gold">با مدیریت جناب آقای مرتضی نصرت یار</p>
+        <div class="hero-actions">
+          <a class="btn" href="tel:+989193574982">☎ رزرو و تماس مستقیم</a>
+          <a class="btn btn-outline" href="https://wa.me/989193574982" target="_blank" rel="noopener">ارتباط در واتساپ</a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="تصویر کت و شلوار مردانه">
+        <div class="hero-caption"><strong>استایل شایسته، دوخت ماندگار</strong><br>انتخابی برای آقایان خوش‌سلیقه</div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-title"><small>درباره تولیدی ما</small><h2>کیفیت در کنار ظرافت</h2><p>توجه به سلیقه مشتری و دقت در جزئیات، اصل کار ماست.</p></div>
+        <div class="about-grid">
+          <div class="about-photo" role="img" aria-label="لباس رسمی مردانه"></div>
+          <div class="about-text">
+            <h2>تولیدی مرتضی نصرت یار</h2>
+            <p>تولیدی کت و شلوار مردانه مرتضی نصرت یار با مدیریت جناب آقای مرتضی نصرت یار، در زمینه ارائه پوشاک رسمی مردانه فعالیت می‌کند.</p>
+            <p>برای اطلاع از مدل‌ها، شرایط سفارش و هماهنگی مراجعه، از طریق تماس تلفنی، واتساپ یا تلگرام با ما در ارتباط باشید.</p>
+            <p class="gold">مدیریت: جناب آقای مرتضی نصرت یار</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-title"><small>مجموعه ما</small><h2>مدل‌های کت و شلوار</h2><p>نمونه‌هایی از استایل‌های رسمی و مردانه</p></div>
+        <div class="gallery">
+          <figure><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85" alt="استایل رسمی مردانه"><figcaption>استایل کلاسیک</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=700&q=85" alt="کت و شلوار مدرن"><figcaption>استایل مدرن</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85" alt="کت و شلوار مجلسی"><figcaption>استایل مجلسی</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=85" alt="کت و شلوار رسمی مشکی"><figcaption>استایل رسمی</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-title"><small>خدمات ما</small><h2>همراه شما برای انتخابی شایسته</h2></div>
+        <div class="services-layout">
+          <div class="services">
+            <article class="service"><div class="symbol">✂</div><h3>دوخت و سفارش</h3><p>هماهنگی برای سفارش و دوخت متناسب با سلیقه شما.</p></article>
+            <article class="service"><div class="symbol">♢</div><h3>مدل‌ها
+                ی متنوع</h3><p>ارائه سبک‌های رسمی و کلاسیک مردانه.</p></article>
+            <article class="service"><div class="symbol">✓</div><h3>توجه به کیفیت</h3><p>دقت در انتخاب پارچه و جزئیات تولید.</p></article>
+            <article class="service"><div class="symbol">☎</div><h3>پاسخ‌گویی</h3><p>ارتباط مستقیم برای راهنمایی و هماهنگی.</p></article>
+          </div>
+          <div class="reserve-box">
+            <h3>برای سفارش و مراجعه، همین حالا تماس بگیرید</h3>
+            <p>با لمس دکمه زیر، شماره‌گیر گوشی شما باز می‌شود.</p>
+            <a class="btn" href="tel:+989193574982">☎ رزرو وقت و تماس</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-title"><small>راه‌های ارتباطی</small><h2>ارتباط با تولیدی مرتضی نصرت یار</h2><p>برای تماس، پیام و هماهنگی سفارش از راه‌های زیر استفاده کنید.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>اطلاعات تماس</h3>
+            <p>مدیریت: جناب آقای مرتضی نصرت یار</p>
+            <p>آدرس: تهران، پیشوار، سرپل، جنب فروشگاه نوروزی</p>
+            <p>شماره تماس: 09193574982</p>
+            <a class="btn" href="tel:+989193574982">تماس و رزرو وقت</a>
+          </div>
+          <div class="contact-card">
+            <h3>ارتباط در واتساپ</h3>
+            <p>برای گفت‌وگو و ارسال پیام در واتساپ روی دکمه زیر بزنید.</p>
+            <a class="btn whatsapp" href="https://wa.me/989193574982" target="_blank" rel="noopener">باز کردن واتساپ</a>
+          </div>
+          <div class="contact-card">
+            <h3>ارتباط در تلگرام</h3>
+            <p>آیدی تلگرام: @MortezaNosratyar71</p>
+            <a class="btn telegram" href="https://t.me/MortezaNosratyar71" target="_blank" rel="noopener">باز کردن تلگرام</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="messageForm">
+          <h3>ارسال درخواست از طریق واتساپ</h3>
+          <div class="form-grid">
+            <input id="customerName" type="text" placeholder="نام شما" required>
+            <input id="customerPhone" type="tel" placeholder="شماره تماس شما" required>
+            <textarea id="customerMessage" placeholder="پیام یا توضیحات سفارش شما..." required></textarea>
+          </div>
+          <button class="btn" type="submit">ارسال پیام در واتساپ</button>
+          <p class="notice">با زدن دکمه، واتساپ باز می‌شود و متن پیام آماده خواهد شد؛ برای ارسال نهایی باید دکمه ارسال را داخل واتساپ بزنید.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>تولیدی کت و شلوار مرتضی نصرت یار</strong><br>
+      با مدیریت جناب آقای مرتضی نصرت یار<br>
+      تهران، پیشوا، سرپل، جنب فروشگاه نوروزی<br>
+      © <span id="year"></span> تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <script>
+    // باز و بسته کردن منوی موبایل
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // نمایش سال جاری در پایین سایت
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // آماده کردن متن فرم و باز کردن واتساپ
+    document.getElementById("messageForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const message = document.getElementById("customerMessage").value.trim();
+
+      const text =
+        "سلام، از طریق سایت تولیدی مرتضی نصرت یار پیام می‌دهم." +
+        "\nنام: " + name +
+        "\nشماره تماس: " + phone +
+        "\nتوضیحات: " + message;
+
+      const whatsappUrl = "https://wa.me/989193574982?text=" + encodeURIComponent(text);
+      window.open(whatsappUrl, "_blank", "noopener");
+    }
+    );
+  </script>
+</body>
+</html>
